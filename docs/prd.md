@@ -195,7 +195,7 @@ Critérios de aceite:
 - Handlers globais convertem exceções de domínio, `RequestValidationError` e exceções não tratadas no envelope de erro da seção 4. `INTERNAL_ERROR` nunca vaza stack trace no corpo (vai só para o log).
 - Log de acesso por requisição: método, rota, status, `duration_ms`, `request_id`.
 
-## [ ] RF-03: Validação e sanitização do upload
+## [x] RF-03: Validação e sanitização do upload
 
 **Dependências:** RF-02
 
