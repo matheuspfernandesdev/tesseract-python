@@ -182,7 +182,7 @@ Critérios de aceite:
 - `AGENTS.md` criado com a seção `Commands` da seção 6.
 - `ruff check app tests` e `mypy app` executam sem erro.
 
-## [ ] RF-02: Aplicação FastAPI, healthchecks, log estruturado e erros padronizados
+## [x] RF-02: Aplicação FastAPI, healthchecks, log estruturado e erros padronizados
 
 **Dependências:** RF-01
 
