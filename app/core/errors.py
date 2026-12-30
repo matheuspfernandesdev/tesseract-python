@@ -85,6 +85,10 @@ class RateLimitedError(DomainError):
     http_status = status.HTTP_429_TOO_MANY_REQUESTS
     default_message = "Limite de requisições excedido."
 
+    def __init__(self, message: str | None = None, retry_after: int | None = None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after
+
 
 class InternalError(DomainError):
     """Falha não tratada (500). Sem detalhes técnicos no corpo."""
@@ -118,9 +122,13 @@ def _error_body(code: str, message: str, request_id: str) -> dict[str, Any]:
 async def _domain_error_handler(request: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, DomainError)
     request_id = get_request_id()
+    headers: dict[str, str] | None = None
+    if isinstance(exc, RateLimitedError) and exc.retry_after is not None:
+        headers = {"Retry-After": str(exc.retry_after)}
     return JSONResponse(
         status_code=exc.http_status,
         content=_error_body(exc.code, exc.message, request_id),
+        headers=headers,
     )
 
 

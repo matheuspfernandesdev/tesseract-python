@@ -206,7 +206,7 @@ Critérios de aceite:
 - Retorna um objeto com `bytes`, `format`, `width`, `height`, `size_bytes`.
 - Nomes de arquivo recebidos nunca são usados para montar caminhos em disco.
 
-## [ ] RF-04: Serviço de OCR e endpoint POST /api/v1/ocr
+## [x] RF-04: Serviço de OCR e endpoint POST /api/v1/ocr
 
 **Dependências:** RF-03
 
@@ -219,7 +219,7 @@ Critérios de aceite:
 - `GET /api/v1/ocr/languages` lista os idiomas instalados.
 - Imagem válida sem nenhum texto retorna `200` com `text: ""` (não é erro).
 
-## [ ] RF-05: OCR detalhado com bounding boxes e confiança
+## [x] RF-05: OCR detalhado com bounding boxes e confiança
 
 **Dependências:** RF-04
 
@@ -229,7 +229,7 @@ Critérios de aceite:
 - Parâmetro `min_confidence` (float, default `0`) filtra as palavras retornadas.
 - Mesma validação de upload e os mesmos códigos de erro do RF-04.
 
-## [ ] RF-06: Pré-processamento opcional da imagem
+## [x] RF-06: Pré-processamento opcional da imagem
 
 **Dependências:** RF-04
 
@@ -240,7 +240,7 @@ Critérios de aceite:
 - Falha no pré-processamento não derruba a requisição: registra warning e segue com a imagem original.
 - Teste comparando OCR de uma imagem sintética com ruído com e sem pré-processamento.
 
-## [ ] RF-07: API key, CORS e rate limit
+## [x] RF-07: API key, CORS e rate limit
 
 **Dependências:** RF-02
 
@@ -252,7 +252,7 @@ Critérios de aceite:
 - Rate limit em memória por API key (ou IP, quando a key não é exigida), `RATE_LIMIT_PER_MINUTE`, resposta 429 com `Retry-After`. Limitação documentada: contador por processo — com múltiplas réplicas, migrar para Redis.
 - A chave nunca aparece em log nem em mensagem de erro.
 
-## [ ] RF-08: Dockerfile multi-stage e Compose de produção
+## [x] RF-08: Dockerfile multi-stage e Compose de produção
 
 **Dependências:** RF-04
 
@@ -265,7 +265,7 @@ Critérios de aceite:
 - `docker/docker-compose.yml`: porta publicada **apenas em loopback** (`127.0.0.1:8000:8000`, para ficar atrás do proxy reverso), `env_file: .env`, `restart: unless-stopped`, limites de CPU/memória, `read_only: true` com `tmpfs:/tmp`, rotação de log (`json-file`, `max-size`, `max-file`).
 - `docker compose -f docker/docker-compose.yml config` válido e `curl /health/ready` responde `200` com o container no ar.
 
-## [ ] RF-09: Ambiente de desenvolvimento com hot reload e debugger remoto
+## [x] RF-09: Ambiente de desenvolvimento com hot reload e debugger remoto
 
 **Dependências:** RF-08
 
@@ -275,7 +275,7 @@ Critérios de aceite:
 - `.vscode/launch.json` com a configuração *Attach* (`localhost:5678`, `pathMappings` de `${workspaceFolder}` para `/app`).
 - Parar em um breakpoint dentro do handler de `/api/v1/ocr` funciona com o container rodando.
 
-## [ ] RF-10: Testes automatizados
+## [x] RF-10: Testes automatizados
 
 **Dependências:** RF-05, RF-07
 
@@ -286,7 +286,7 @@ Critérios de aceite:
 - `pytest -q` verde e cobertura ≥ 80% em `app/services` e `app/api`.
 - Testes que dependem do binário do Tesseract são marcados (`@pytest.mark.ocr`) e pulados com mensagem clara quando ele não está instalado.
 
-## [ ] RF-11: Documentação de execução, debug e deploy na VPS
+## [x] RF-11: Documentação de execução, debug e deploy na VPS
 
 **Dependências:** RF-09, RF-10
 

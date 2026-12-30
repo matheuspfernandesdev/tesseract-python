@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        TESSERACT_LANGS: "eng por"
+    image: tesseract-python:dev
+    # Bind mount do código para hot reload; recria o venv dentro do container.
+    volumes:
+      - ../app:/app/app
+    environment:
+      APP_ENV: development
+      LOG_LEVEL: DEBUG
+      # Em dev a autenticação pode ficar desligada para facilitar os testes.
+      REQUIRE_API_KEY: "false"
+      # Hot reload do uvicorn (consumido pelo entrypoint quando debugpy habilitado).
+      UVICORN_RELOAD: "1"
+      # debugpy: habilite e, se quiser, aguarde o attach antes de iniciar.
+      DEBUGPY_ENABLE: "true"
+      DEBUGPY_WAIT: "false"
+    ports:
+      - "8000:8000"
+      - "5678:5678"
+    restart: unless-stopped
+    # Em dev o entrypoint sobe o uvicorn via debugpy; o CMD não é usado.
+    command: ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"]

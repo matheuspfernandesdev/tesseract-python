@@ -19,4 +19,9 @@ Que o projeto seja uma API extensível para experimentação e evolução de rec
 
 ## Status
 
-Projeto recém-criado. Documentação de ideação (IDM) inicial. Implementação ainda não iniciada.
+MVP 1 implementado: API de OCR (texto plano e detalhado), pré-processamento
+opcional, segurança (API key, CORS, rate limit), Dockerfile multi-stage,
+Compose de produção e desenvolvimento (hot reload + debugpy), testes
+automatizados e documentação de execução/deploy. Todos os RFs do
+[PRD](prd.md) (RF-01 a RF-11) estão concluídos. Evoluções futuras (vídeo,
+PDF, fila assíncrona, cache, métricas) permanecem em aberto.

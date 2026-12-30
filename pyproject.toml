@@ -47,7 +47,7 @@ warn_unused_configs = true
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-addopts = "-q"
+addopts = "-q --cov=app/api --cov=app/services --cov-report=term-missing --cov-fail-under=80"
 testpaths = ["tests"]
 markers = [
     "ocr: testes que dependem do binário do Tesseract instalado",
